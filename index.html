@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagmani Yadav | AI Ultra Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#000000);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+color:white;
+overflow-x:hidden;
+transition:0.4s;
+}
+
+body.light{
+background:white;
+color:black;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Particles */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* Navbar */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+.toggle{
+cursor:pointer;
+background:cyan;
+color:black;
+padding:8px 15px;
+border-radius:20px;
+font-weight:bold;
+}
+
+/* Hero */
+.hero{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:60px;
+padding:150px 20px 80px;
+flex-wrap:wrap;
+}
+
+/* Profile */
+.profile{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid cyan;
+box-shadow:0 0 60px cyan;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 30px cyan;}
+to{box-shadow:0 0 80px #00ffff;}
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero-text h1{
+font-size:42px;
+font-weight:800;
+}
+
+#typing{
+color:cyan;
+font-size:22px;
+font-weight:bold;
+margin-top:10px;
+display:block;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 30px;
+border-radius:30px;
+background:cyan;
+color:black;
+font-weight:bold;
+text-decoration:none;
+transition:0.4s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px cyan;
+}
+
+/* Section */
+.section{
+padding:70px 20px;
+text-align:center;
+}
+
+.section h2{
+font-size:32px;
+margin-bottom:30px;
+}
+
+/* Glass Card */
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(25px);
+padding:30px;
+border-radius:20px;
+max-width:650px;
+margin:20px auto;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+transition:0.6s;
+opacity:0;
+transform:translateY(60px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 50px cyan;
+}
+
+/* Skills */
+.skill{
+text-align:left;
+margin:15px 0;
+}
+
+.bar{
+background:#111;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:10px;
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+width:0;
+transition:2s;
+}
+
+/* Floating WhatsApp */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 0 20px #25D366;
+transition:0.4s;
+}
+
+.whatsapp:hover{
+transform:scale(1.2);
+}
+
+/* Footer */
+footer{
+padding:25px;
+text-align:center;
+background:rgba(0,0,0,0.4);
+margin-top:40px;
+}
+
+@media(max-width:768px){
+.hero{
+flex-direction:column;
+text-align:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<h2>Nagmani Yadav</h2>
+<div class="toggle" onclick="toggleMode()">Mode</div>
+</nav>
+
+<section class="hero">
+<img src="profile.jpg" class="profile">
+
+<div class="hero-text">
+<h1>Hello, I'm Nagmani</h1>
+<span id="typing"></span>
+<p>AI Inspired Frontend Developer building futuristic modern websites with creativity and advanced design.</p>
+<a href="#" class="btn">Download CV</a>
+</div>
+</section>
+
+<section class="section">
+<h2>My Skills</h2>
+
+<div class="card">
+<div class="skill">HTML<div class="bar"><div class="fill" data-width="95%"></div></div></div>
+<div class="skill">CSS<div class="bar"><div class="fill" data-width="90%"></div></div></div>
+<div class="skill">JavaScript<div class="bar"><div class="fill" data-width="85%"></div></div></div>
+<div class="skill">Tally ERP 9<div class="bar"><div class="fill" data-width="80%"></div></div></div>
+</div>
+</section>
+
+<a href="https://wa.me/919204909834" class="whatsapp">W</a>
+
+<footer>
+© 2026 Nagmani Yadav | All Rights Reserved
+</footer>
+
+<script>
+
+/* Dark Mode */
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+
+/* Typing */
+let text=["AI Web Developer","Frontend Designer","Creative Coder"];
+let count=0,index=0,currentText="",letter="";
+(function type(){
+if(count===text.length){count=0;}
+currentText=text[count];
+letter=currentText.slice(0,++index);
+document.getElementById("typing").textContent=letter;
+if(letter.length===currentText.length){
+count++;index=0;
+setTimeout(type,1000);
+}else{
+setTimeout(type,100);
+}
+})();
+
+/* Scroll Reveal */
+const cards=document.querySelectorAll(".card");
+window.addEventListener("scroll",()=>{
+cards.forEach(card=>{
+let position=card.getBoundingClientRect().top;
+if(position<window.innerHeight-100){
+card.classList.add("show");
+}
+});
+});
+
+/* Skill Animation */
+window.addEventListener("load",()=>{
+document.querySelectorAll(".fill").forEach(bar=>{
+bar.style.width=bar.getAttribute("data-width");
+});
+});
+
+/* Particles */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+radius:Math.random()*2,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+ctx.fillStyle="cyan";
+ctx.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>
